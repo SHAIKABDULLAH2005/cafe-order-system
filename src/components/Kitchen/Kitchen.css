@@ -1,0 +1,261 @@
+.kitchen {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.kitchen h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.2rem;
+  color: #8B4513;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Order Sections Layout */
+.orders-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+/* Section Headings */
+.preparing-orders h3,
+.ready-orders h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding: 0.8rem;
+  border-radius: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.preparing-orders h3 {
+  background: linear-gradient(135deg, #e74c3c, #e67e22);
+}
+
+.ready-orders h3 {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+/* Order Card */
+.kitchen-order {
+  background: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #e74c3c;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.kitchen-order.ready {
+  border-left-color: #27ae60;
+}
+
+.kitchen-order:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f0f0f0;
+  gap: 0.5rem;
+}
+
+.table-number {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.prep-time, .status-ready {
+  font-weight: 600;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Order Items */
+.order-items {
+  margin-bottom: 1.5rem;
+}
+
+.kitchen-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.kitchen-item:last-child {
+  border-bottom: none;
+}
+
+.kitchen .item-image {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4f4f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.kitchen .item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kitchen .kitchen-image-fallback {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #8B4513, #D2691E);
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+
+/* Item details */
+.item-details {
+  flex-grow: 1;
+  margin-left: 1rem;
+}
+
+.item-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+}
+
+.item-time {
+  background: #e74c3c;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+.ready-btn,
+.serve-btn {
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ready-btn {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+}
+
+.ready-btn:hover {
+  background: linear-gradient(135deg, #229954, #27ae60);
+}
+
+.serve-btn {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.serve-btn:hover {
+  background: linear-gradient(135deg, #2980b9, #2471a3);
+}
+
+/* Empty State */
+.preparing-orders:empty::after,
+.ready-orders:empty::after {
+  content: "No orders";
+  display: block;
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #777;
+  background: #fafafa;
+  border-radius: 15px;
+  border: 2px dashed #ddd;
+  font-style: italic;
+}
+
+/* Responsive Fixes */
+@media (max-width: 1024px) {
+  .orders-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .kitchen {
+    padding: 1rem;
+  }
+
+  .order-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .kitchen-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .item-image {
+    margin-bottom: 0.5rem;
+  }
+
+  .ready-btn, .serve-btn {
+    font-size: 0.9rem;
+    padding: 0.7rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .kitchen h2 {
+    font-size: 1.6rem;
+  }
+
+  .preparing-orders h3,
+  .ready-orders h3 {
+    font-size: 1rem;
+    padding: 0.6rem;
+  }
+
+  .kitchen-order {
+    padding: 1rem;
+  }
+}
